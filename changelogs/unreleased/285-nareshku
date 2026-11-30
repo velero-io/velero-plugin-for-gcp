@@ -1,0 +1,1 @@
+Retry object store operations on transient failures instead of failing the backup

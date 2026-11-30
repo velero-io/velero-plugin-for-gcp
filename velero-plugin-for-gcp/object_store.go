@@ -25,6 +25,7 @@ import (
 	"time"
 
 	"cloud.google.com/go/storage"
+	"github.com/googleapis/gax-go/v2"
 	"github.com/pkg/errors"
 	"github.com/sirupsen/logrus"
 	"golang.org/x/oauth2/google"
@@ -175,6 +176,24 @@ func (o *ObjectStore) Init(config map[string]string) error {
 	if err != nil {
 		return errors.WithStack(err)
 	}
+	// Velero's object store usage is idempotent: objects are written once
+	// under unique names with no preconditions, and gets, lists, and deletes
+	// can always be safely replayed. The GCS client's default policy
+	// (RetryIdempotent) classifies unconditional uploads as non-idempotent
+	// and does not retry them, so a transient failure (e.g. a connection
+	// reset) while persisting backup contents fails the whole backup even
+	// though every item was collected. Retry every operation instead,
+	// matching the default retry behavior of the AWS and Azure SDKs used by
+	// the other object store plugins.
+	client.SetRetry(
+		storage.WithPolicy(storage.RetryAlways),
+		storage.WithBackoff(gax.Backoff{
+			Initial:    time.Second,
+			Max:        16 * time.Second,
+			Multiplier: 2,
+		}),
+		storage.WithMaxAttempts(5),
+	)
 	o.client = client
 
 	o.bucketWriter = &writer{
