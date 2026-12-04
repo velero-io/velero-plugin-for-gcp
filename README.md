@@ -26,11 +26,10 @@ Below is a listing of plugin versions and respective Velero versions that are co
 
 | Plugin Version  | Velero Version |
 |-----------------|----------------|
+| v1.15.x         | v1.19.x        |
+| v1.14.x         | v1.18.x        |
 | v1.13.x         | v1.17.x        |
 | v1.12.x         | v1.16.x        |
-| v1.11.x         | v1.15.x        |
-| v1.10.x         | v1.14.x        |
-| v1.9.x          | v1.13.x        |
 
 ## Filing issues
 
@@ -230,7 +229,7 @@ Install Velero, including all prerequisites, into the cluster and start the depl
 ```bash
 velero install \
     --provider gcp \
-    --plugins velero/velero-plugin-for-gcp:v1.13.0 \
+    --plugins velero/velero-plugin-for-gcp:v1.15.0 \
     --bucket $BUCKET \
     --secret-file ./credentials-velero
 ```
@@ -242,7 +241,7 @@ You must add a service account annotation to the Kubernetes service account so t
 ```bash
 velero install \
     --provider gcp \
-    --plugins velero/velero-plugin-for-gcp:v1.13.0 \
+    --plugins velero/velero-plugin-for-gcp:v1.15.0 \
     --bucket $BUCKET \
     --no-secret \
     --sa-annotations iam.gke.io/gcp-service-account=[$GSA_NAME]@[$PROJECT_ID].iam.gserviceaccount.com \
@@ -331,6 +330,6 @@ Please check the possible configuration options in the [VSL configuration docume
 [22]: https://cloud.google.com/kubernetes-engine/docs/how-to/role-based-access-control#iam-rolebinding-bootstrap
 [24]: https://cloud.google.com/kubernetes-engine/docs/how-to/workload-identity
 
-[101]: https://github.com/vmware-tanzu/velero-plugin-for-gcp/workflows/Main%20CI/badge.svg
-[102]: https://github.com/vmware-tanzu/velero-plugin-for-gcp/actions?query=workflow%3A"Main+CI"
+[101]: https://github.com/velero-io/velero-plugin-for-gcp/workflows/Main%20CI/badge.svg
+[102]: https://github.com/velero-io/velero-plugin-for-gcp/actions?query=workflow%3A"Main+CI"
 [103]: https://github.com/vmware-tanzu/velero/issues/new/choose
